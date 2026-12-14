@@ -176,19 +176,29 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* Resume Switch */}
-            <div className="cp-row cp-row-single">
+            {/* Resume Switch (View + Download) */}
+            <div className="cp-row">
               <a
-                className={`cp-switch${pressedKey === "resume" ? " is-pressed" : ""}`}
+                className={`cp-switch${pressedKey === "resume-view" ? " is-pressed" : ""}`}
                 href="/resume.pdf"
-                download="Dhanesh_M_Resume.pdf"
-                onClick={() => triggerPress("resume")}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => triggerPress("resume-view")}
               >
                 <span className="cp-led" aria-hidden="true" />
                 <span className="cp-switch-meta">
                   <span className="cp-switch-label">Resume</span>
-                  <span className="cp-switch-val">Download PDF</span>
+                  <span className="cp-switch-val">View PDF</span>
                 </span>
+              </a>
+              <a
+                className={`cp-copy${pressedKey === "resume-dl" ? " is-pressed" : ""}`}
+                href="/resume.pdf"
+                download="Dhanesh_M_Resume.pdf"
+                aria-label="Download resume PDF"
+                onClick={() => triggerPress("resume-dl")}
+              >
+                Download
               </a>
             </div>
           </div>

@@ -120,7 +120,7 @@
 .cp-switch-label { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
 .cp-switch-val { font-weight:600; color:var(--text); overflow-wrap:anywhere; }
 
-.cp-copy { min-width:86px; padding:0 16px; background:linear-gradient(180deg, #1b1e26, #13151b); border:1px solid rgba(255,255,255,0.12); border-radius:12px; box-shadow:0 4px 0 #07080a; color:var(--text); font:600 0.84rem/1 Manrope, system-ui, sans-serif; letter-spacing:0.04em; cursor:pointer; transition:transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s ease, color 0.2s ease; }
+.cp-copy { display:inline-flex; align-items:center; justify-content:center; min-width:86px; padding:0 16px; background:linear-gradient(180deg, #1b1e26, #13151b); border:1px solid rgba(255,255,255,0.12); border-radius:12px; box-shadow:0 4px 0 #07080a; color:var(--text); font:600 0.84rem/1 Manrope, system-ui, sans-serif; letter-spacing:0.04em; cursor:pointer; transition:transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s ease, color 0.2s ease; }
 .cp-copy:hover { border-color:#e8650a; color:#ff8c2b; }
 .cp-copy:active { transform:translateY(3px); box-shadow:0 1px 0 #07080a; }
 .cp-copy.is-copied { border-color:#ff8c2b; color:#ff8c2b; background:rgba(232,101,10,0.14); }

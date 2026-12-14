@@ -9,6 +9,7 @@ export default function Hero() {
       <div className="actions">
         <a className="btn solid" href="#projects">View projects</a>
         <a className="btn" href="#contact">Contact me</a>
+        <a className="btn" href="/resume.pdf" target="_blank" rel="noreferrer">View resume</a>
         <a className="btn" href="/resume.pdf" download="Dhanesh_M_Resume.pdf">Download resume</a>
       </div>
     </header>
