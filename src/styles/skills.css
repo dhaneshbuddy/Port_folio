@@ -1,0 +1,348 @@
+.circuit-board {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Central DM processor chip */
+.circuit-chip {
+  position: relative;
+  z-index: 2;
+  min-width: 148px;
+  padding: 16px 34px;
+  background: rgba(21, 23, 28, 0.85);
+  border: 1.5px solid rgba(232, 101, 10, 0.72);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(232, 101, 10, 0.22);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.circuit-chip.is-receiving {
+  border-color: #ff8c2b;
+  box-shadow: 0 0 32px rgba(255, 140, 43, 0.48);
+}
+
+.chip-label {
+  font: 800 1.45rem/1 Syne, system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+
+.chip-pins {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.chip-pins-top {
+  top: -6px;
+}
+
+.chip-pins-bottom {
+  bottom: -6px;
+}
+
+.chip-pins i {
+  width: 6px;
+  height: 6px;
+  background: #e8650a;
+  border-radius: 1px;
+  display: block;
+}
+
+/* Desktop SVG PCB traces */
+.circuit-traces-desktop {
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+}
+
+.circuit-traces-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.circuit-trace-group {
+  transition: opacity 0.28s ease;
+}
+
+.circuit-trace-group.is-dimmed {
+  opacity: 0.16;
+}
+
+.circuit-trace {
+  stroke: rgba(232, 101, 10, 0.55);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition:
+    stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--ti, 0) * 140ms),
+    stroke 0.25s ease,
+    filter 0.25s ease;
+}
+
+.circuit-board.is-active .circuit-trace {
+  stroke-dashoffset: 0;
+}
+
+.circuit-trace-group.is-active .circuit-trace {
+  stroke: #ff8c2b;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 8px rgba(255, 140, 43, 0.78));
+}
+
+.circuit-pulse {
+  fill: #e8650a;
+  filter: drop-shadow(0 0 6px #ff8c2b);
+}
+
+.circuit-trace-group.is-active .circuit-pulse {
+  fill: #ff8c2b;
+}
+
+.circuit-mobile-bus {
+  display: none;
+}
+
+/* 3 PLC Modules grid */
+.circuit-modules {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  perspective: 900px;
+}
+
+.circuit-module {
+  position: relative;
+  z-index: 1;
+  padding: 26px 24px 24px;
+  background: rgba(21, 23, 28, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--mx, 0deg)) rotateY(var(--my, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    opacity 0.28s ease;
+}
+
+.circuit-module:hover {
+  transform: perspective(900px) translateY(-6px) rotateX(var(--mx, 0deg)) rotateY(var(--my, 0deg));
+  border-color: rgba(232, 101, 10, 0.7);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 26px rgba(232, 101, 10, 0.18);
+}
+
+.circuit-module.is-path-active {
+  border-color: rgba(255, 140, 43, 0.78);
+  box-shadow: 0 0 24px rgba(232, 101, 10, 0.22);
+}
+
+.circuit-module.is-dimmed {
+  opacity: 0.42;
+}
+
+.module-port {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 8px;
+  border: 1.5px solid #e8650a;
+  background: var(--bg);
+  border-radius: 2px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.circuit-module.is-path-active .module-port {
+  border-color: #ff8c2b;
+  box-shadow: 0 0 10px rgba(255, 140, 43, 0.8);
+}
+
+.module-header {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.module-header h3 {
+  font-size: 1.08rem;
+}
+
+/* Internal module bus + terminal blocks */
+.terminal-list {
+  position: relative;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 16px;
+}
+
+.terminal-list::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 14px;
+  width: 1.5px;
+  background: rgba(232, 101, 10, 0.35);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.circuit-module.is-path-active .terminal-list::before {
+  background: rgba(255, 140, 43, 0.82);
+  box-shadow: 0 0 8px rgba(255, 140, 43, 0.45);
+}
+
+.terminal-block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: rgba(12, 13, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    opacity 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.terminal-block:focus-visible {
+  outline: 2px solid #ff8c2b;
+  outline-offset: 2px;
+}
+
+.terminal-stub {
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: rgba(232, 101, 10, 0.4);
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.terminal-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #e8650a;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: color 0.22s ease;
+}
+
+.terminal-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.terminal-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(232, 101, 10, 0.55);
+  box-shadow: 0 0 4px rgba(232, 101, 10, 0.35);
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.terminal-block.is-dimmed {
+  opacity: 0.34;
+}
+
+.terminal-block.is-active {
+  border-color: #ff8c2b;
+  background: rgba(232, 101, 10, 0.14);
+  box-shadow: 0 0 14px rgba(232, 101, 10, 0.22);
+}
+
+.terminal-block.is-active .terminal-stub {
+  background: #ff8c2b;
+  box-shadow: 0 0 8px #ff8c2b;
+}
+
+.terminal-block.is-active .terminal-icon {
+  color: #ff8c2b;
+}
+
+.terminal-block.is-active .terminal-led {
+  background: #ff8c2b;
+  box-shadow: 0 0 8px #ff8c2b;
+}
+
+@media (max-width: 900px) {
+  .circuit-traces-desktop {
+    display: none;
+  }
+
+  .circuit-mobile-bus {
+    display: block;
+    width: 2px;
+    height: 36px;
+    background: linear-gradient(to bottom, #ff8c2b, rgba(232, 101, 10, 0.55));
+    box-shadow: 0 0 8px rgba(232, 101, 10, 0.45);
+  }
+
+  .circuit-modules {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .circuit-modules::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 20px;
+    width: 2px;
+    transform: translateX(-50%);
+    background: rgba(232, 101, 10, 0.45);
+    pointer-events: none;
+  }
+
+  .circuit-module {
+    transform: none !important;
+  }
+
+  .circuit-module:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit-trace {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .circuit-module,
+  .circuit-module:hover {
+    transform: none !important;
+  }
+}

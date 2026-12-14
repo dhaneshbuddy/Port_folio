@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0c0d10" />
+  <g stroke="#e8650a" stroke-width="4.5" stroke-linecap="square" fill="none">
+    <path d="M 9 20 V 9 H 20" />
+    <path d="M 44 9 H 55 V 20" />
+    <path d="M 9 44 V 55 H 20" />
+    <path d="M 44 55 H 55 V 44" />
+  </g>
+  <path
+    fill="#e8650a"
+    fill-rule="evenodd"
+    d="M 15 20 H 22.2 C 26.8 20 29.2 23.8 29.2 32 C 29.2 40.2 26.8 44 22.2 44 H 15 Z M 19.6 24.6 V 39.4 H 21.8 C 24 39.4 24.8 36.8 24.8 32 C 24.8 27.2 24 24.6 21.8 24.6 Z"
+  />
+  <path
+    fill="#e8650a"
+    d="M 33 44 V 20 H 37.6 L 41.2 31.2 L 44.8 20 H 49.4 V 44 H 45 V 29.5 L 42 38.6 H 40.4 L 37.4 29.5 V 44 Z"
+  />
+</svg>

@@ -1,0 +1,275 @@
+.projects-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+}
+
+.project-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.project-row.is-reversed {
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+}
+
+.project-row.is-reversed .bp-stage {
+  order: 2;
+}
+
+.project-row.is-reversed .analysis-details {
+  order: 1;
+}
+
+/* Blueprint stage (65%) */
+.bp-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bp-part-readout {
+  min-height: 1.35em;
+  padding-left: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff8c2b;
+}
+
+.bp-frame.stage3d-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 70svh;
+  min-height: 420px;
+  max-height: 680px;
+  background: rgba(12, 13, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.bp-frame.stage3d-frame.is-dragging {
+  cursor: grabbing;
+}
+
+.stage3d-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.stage3d-canvas-wrap.is-ready {
+  opacity: 1;
+}
+
+.stage3d-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Soft orange backlight behind 3D model */
+.bp-glow-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 66% 58% at 50% 48%,
+    rgba(232, 101, 10, 0.18),
+    rgba(232, 101, 10, 0.05) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.stage3d-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+  color: rgba(232, 101, 10, 0.55);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  transition: opacity 0.35s ease;
+}
+
+.stage3d-placeholder.is-hidden {
+  opacity: 0;
+}
+
+.stage3d-placeholder-svg {
+  width: 170px;
+  height: auto;
+  stroke: rgba(232, 101, 10, 0.38);
+  stroke-width: 1.5;
+}
+
+/* Corner brackets */
+.bp-corner {
+  position: absolute;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(232, 101, 10, 0.55);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.bp-corner-tl {
+  top: 12px;
+  left: 12px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.bp-corner-tr {
+  top: 12px;
+  right: 12px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.bp-corner-bl {
+  bottom: 12px;
+  left: 12px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.bp-corner-br {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.bp-drag-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 3;
+  padding: 4px 10px;
+  border: 1px solid rgba(232, 101, 10, 0.32);
+  border-radius: 20px;
+  background: rgba(12, 13, 16, 0.72);
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.bp-drag-hint.is-hidden {
+  opacity: 0;
+}
+
+.bp-3d-labels-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bp-3d-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 9px;
+  border: 1px solid rgba(232, 101, 10, 0.72);
+  border-radius: 6px;
+  background: rgba(12, 13, 16, 0.88);
+  color: var(--text);
+  font: 600 11.5px/1.2 Manrope, system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bp-3d-label[data-active="1"] {
+  border-color: #ff8c2b;
+  color: #ff8c2b;
+  box-shadow: 0 0 14px rgba(255, 140, 43, 0.45);
+}
+
+/* Project details (35%) */
+.analysis-details {
+  min-width: 0;
+}
+
+.analysis-short {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: #ff8c2b;
+  margin-bottom: 10px;
+}
+
+.analysis-details h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  margin-bottom: 16px;
+}
+
+.analysis-desc {
+  color: var(--muted);
+  margin-bottom: 24px;
+  max-width: 46ch;
+}
+
+.analysis-details .tags li {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.analysis-details .tags li:hover {
+  background: #e8650a;
+  border-color: #ff8c2b;
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .projects-stack {
+    gap: 56px;
+  }
+
+  .project-row,
+  .project-row.is-reversed {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-row.is-reversed .bp-stage,
+  .project-row.is-reversed .analysis-details {
+    order: 0;
+  }
+
+  .bp-frame.stage3d-frame {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 3.4;
+  }
+}
+
+@media (max-width: 768px) {
+  .bp-3d-label {
+    padding: 2px 6px;
+    font-size: 9.5px;
+  }
+}
