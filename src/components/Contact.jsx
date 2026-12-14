@@ -175,6 +175,22 @@ export default function Contact() {
                 </span>
               </a>
             </div>
+
+            {/* Resume Switch */}
+            <div className="cp-row cp-row-single">
+              <a
+                className={`cp-switch${pressedKey === "resume" ? " is-pressed" : ""}`}
+                href="/resume.pdf"
+                download="Dhanesh_M_Resume.pdf"
+                onClick={() => triggerPress("resume")}
+              >
+                <span className="cp-led" aria-hidden="true" />
+                <span className="cp-switch-meta">
+                  <span className="cp-switch-label">Resume</span>
+                  <span className="cp-switch-val">Download PDF</span>
+                </span>
+              </a>
+            </div>
           </div>
 
           <span className="sr-only" aria-live="polite">
